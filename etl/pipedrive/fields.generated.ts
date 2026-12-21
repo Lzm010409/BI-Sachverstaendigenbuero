@@ -11,6 +11,7 @@
 export const DEAL_FIELDS = {
   AUSGEBUCHT_BETRAG: "c4ae5d687eacc0bbe5c05a1d70ec447644d4eb3f",  // status=confirmed, dwh=include
   AUSGEBUCHT_GRUND: "a037653e87dd01a3ab9946c9741ff2db41de64f3",  // status=confirmed, dwh=include
+  ZAHLUNGSDIFFERENZ: "d75cf732ed9a6604de74807f85983dab67871522",  // status=confirmed, dwh=include
   ENTHALTENE_MWST: "8e0a4e9266683b1a80cb216ab073e7c106fe85de",  // status=confirmed, dwh=include
   NETTOBETRAG: "7f32b816f86f61caf9012530d7b5d80efcb2476b",  // status=inferred, dwh=include
   REPARATURKOSTEN_BRUTTO: "adb0956f0161f534c04d43a1627acb23e692fea6",  // status=confirmed, dwh=include
@@ -41,6 +42,7 @@ export const DEAL_FIELDS = {
 
 export const DEAL_OPTIONS = {
   AUSGEBUCHT_GRUND: { 69: "Grundhonorar", 70: "Nebenkosten", 71: "Teilschuld", 73: "Mangel an Beweisen" } as Record<number, string>,
+  ZAHLUNGSDIFFERENZ: { 85: "Kürzung: Grundhonorar", 86: "Kürzung: Nebenkosten", 87: "Kürzung: Grundhonorar und Nebenkosten", 88: "Kürzung: Einwände gegen das Gutachten", 89: "Kürzung: Ablehnung / fehlender Nachweis", 90: "Kürzung: ohne Begründung", 91: "Kürzung: sonstiger Grund", 92: "Haftungsquote", 93: "Teilzahlung / Vorschuss (keine Kürzung)", 94: "Sonstiges (keine Kürzung)" } as Record<number, string>,
   FAHRZEUGALTER_KLASSE: { 49: "Mittelalt", 51: "> 10 Jahre" } as Record<number, string>,
   SCHADENBEREICH: { 37: "Vorne", 39: "Vorne rechts", 40: "Mitte rechts", 43: "Hinten rechts", 44: "Hinten", 45: "Hinten links" } as Record<number, string>,
   VORSCHADEN_JA_NEIN: { 53: "Ja", 54: "Nein" } as Record<number, string>,
