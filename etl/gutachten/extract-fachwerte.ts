@@ -22,6 +22,7 @@
 import { makePool } from "../db.js";
 import { DEAL_FIELDS } from "../pipedrive/fields.generated.js";
 import { fetchGutachtenPdf } from "./fetch-pdf.js";
+import { filtereAbrufbar } from "../autoixpert/grenze.js";
 import { pdfToText } from "./pdf-text.js";
 import { parseFachwerte } from "./parse-fachwerte.js";
 
@@ -61,8 +62,14 @@ async function main(): Promise<void> {
       [DEAL_FIELDS.AUTOIXPERT_GUTACHTEN_ID, minJJ],
     );
 
-    const gesamt = rows.length;
-    const arbeit = rows.slice(0, BATCH);
+    // Harte Grenze (Inhaber-Vorgabe 22.12.2026): nur Fälle ab 02/2026 – GUTACHTEN_MIN_JJ
+    // kann die Auswahl nur weiter einschränken, nie unter 02/2026 öffnen. Siehe ../autoixpert/grenze.ts.
+    const erlaubt = filtereAbrufbar(rows);
+    if (erlaubt.length < rows.length) {
+      console.log(`Gutachten-Feed: ${rows.length - erlaubt.length} Fälle vor 02/2026 nicht abgerufen.`);
+    }
+    const gesamt = erlaubt.length;
+    const arbeit = erlaubt.slice(0, BATCH);
     if (gesamt > BATCH) {
       console.log(`Gutachten-Feed: ${gesamt} offen, verarbeite ${BATCH} in diesem Lauf (Rest folgt).`);
     } else {

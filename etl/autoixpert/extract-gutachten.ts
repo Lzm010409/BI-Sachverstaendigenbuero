@@ -21,6 +21,7 @@
 import { makePool } from "../db.js";
 import { DEAL_FIELDS } from "../pipedrive/fields.generated.js";
 import { fetchReport } from "./client.js";
+import { darfAutoixpertAbrufen } from "./grenze.js";
 import { projectGutachten } from "./project.js";
 import { logRun } from "./run-log.js";
 
@@ -43,11 +44,21 @@ async function main(): Promise<void> {
       [DEAL_FIELDS.AUTOIXPERT_GUTACHTEN_ID],
     );
 
+    // Harte Grenze (Inhaber-Vorgabe 22.12.2026): nur Fälle ab 02/2026 abrufen,
+    // ältere nie (keine Gebühren bezahlt). Siehe ./grenze.ts.
     const byId = new Map<string, string | null>();
+    let gesperrt = 0;
     for (const r of rows) {
+      if (!darfAutoixpertAbrufen(r.aktenzeichen)) {
+        gesperrt++;
+        continue;
+      }
       if (!byId.has(r.gutachten_id)) byId.set(r.gutachten_id, r.aktenzeichen);
     }
-    console.log(`Extrahiere ${byId.size} autoiXpert-Gutachten (aus ${rows.length} Deals mit Gutachten-ID) …`);
+    console.log(
+      `Extrahiere ${byId.size} autoiXpert-Gutachten (aus ${rows.length} Deals mit Gutachten-ID; ` +
+        `${gesperrt} Deals vor 02/2026 nicht abgerufen) …`,
+    );
 
     let count = 0;
     let missing = 0;

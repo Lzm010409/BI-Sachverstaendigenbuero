@@ -31,6 +31,7 @@
     "extract:fachwerte": "tsx etl/gutachten/extract-fachwerte.ts",
     "test:golden": "tsx scripts/test-golden.ts",
     "test:sevdesk": "tsx scripts/test-sevdesk.ts",
+    "test:autoixpert-grenze": "tsx scripts/test-autoixpert-grenze.ts",
     "load:golden": "tsx scripts/load-golden.ts",
     "load:sevdesk": "tsx scripts/load-sevdesk.ts",
     "fetch:fields": "tsx scripts/fetch-field-mapping.ts",
